@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "PharmaFlow Scanner",
+    "slug": "pharmaflow-scanner",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#1E2D40"
+    },
+    "scheme": "pharmaflow",
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan barcodes and QR codes for PharmaFlow"
+        }
+      ]
+    ],
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#1E2D40"
+      },
+      "permissions": [
+        "CAMERA",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "usesCleartextTraffic": true,
+      "package": "com.pharmaflow.scanner"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan barcodes and QR codes for PharmaFlow",
+        "NSLocalNetworkUsageDescription": "Connect to PharmaFlow on your PC over Wi‑Fi",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "owner": "asadhussaintajri",
+    "extra": {
+      "eas": {
+        "projectId": "c57cc63b-d4bf-4ea6-9b51-0933a75c77a3"
+      }
+    }
+  }
+}

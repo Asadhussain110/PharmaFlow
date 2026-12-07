@@ -1,0 +1,174 @@
+<UserControl x:Class="PharmaFlow.Wpf.Views.Dashboard.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:PharmaFlow.Wpf.Converters"
+             Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+        <conv:AlertLevelToBrushConverter x:Key="AlertColor"/>
+        <conv:RupeeConverter x:Key="Rupee"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+
+            <!-- KPI Cards Row -->
+            <TextBlock Text="Overview" Style="{StaticResource H2}" Margin="0,0,0,16"/>
+            <TextBlock Text="{Binding QuarantineAlert}" Foreground="{StaticResource RedBrush}"
+                       FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+            <UniformGrid Columns="4" Margin="0,0,0,24">
+
+                <!-- Total Products -->
+                <Border Style="{StaticResource KpiCard}" Margin="0,0,12,0">
+                    <Border.Background>
+                        <StaticResource ResourceKey="KpiNavyGradient"/>
+                    </Border.Background>
+                    <StackPanel>
+                        <TextBlock Text="Products" Foreground="#88AAC8" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding TotalProducts}" Foreground="White"
+                                   FontSize="32" FontWeight="Bold" Margin="0,8,0,0"/>
+                        <TextBlock Text="in catalogue" Foreground="#88AAC8" FontSize="11" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Stock Value -->
+                <Border Style="{StaticResource KpiCard}" Margin="0,0,12,0">
+                    <Border.Background>
+                        <StaticResource ResourceKey="KpiTealGradient"/>
+                    </Border.Background>
+                    <StackPanel>
+                        <TextBlock Text="Stock Value" Foreground="#B2DFDB" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding TotalStockValue, Converter={StaticResource Rupee}}"
+                                   Foreground="White" FontSize="28" FontWeight="Bold" Margin="0,8,0,0"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock Text="total cost at purchase price" Foreground="#B2DFDB" FontSize="11" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Low Stock -->
+                <Border Style="{StaticResource KpiCard}" Margin="0,0,12,0">
+                    <Border.Background>
+                        <StaticResource ResourceKey="KpiOrangeGradient"/>
+                    </Border.Background>
+                    <StackPanel>
+                        <TextBlock Text="Low Stock" Foreground="#FFE0B2" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding LowStockCount}" Foreground="White"
+                                   FontSize="32" FontWeight="Bold" Margin="0,8,0,0"/>
+                        <TextBlock Text="products below threshold" Foreground="#FFE0B2" FontSize="11" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Expiring Soon -->
+                <Border Style="{StaticResource KpiCard}">
+                    <Border.Background>
+                        <StaticResource ResourceKey="KpiRedGradient"/>
+                    </Border.Background>
+                    <StackPanel>
+                        <TextBlock Text="Expiring Soon" Foreground="#FFCDD2" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding ExpiringSoonCount}" Foreground="White"
+                                   FontSize="32" FontWeight="Bold" Margin="0,8,0,0"/>
+                        <TextBlock Text="batches within 60 days" Foreground="#FFCDD2" FontSize="11" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Today's Stats -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="Today's Sales" Style="{StaticResource Caption}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding TodaySalesCount}" FontSize="24" FontWeight="Bold"
+                                   Foreground="{StaticResource TealBrush}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Today's Revenue" Style="{StaticResource Caption}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding TodayRevenue, Converter={StaticResource Rupee}}"
+                                   FontSize="24" FontWeight="Bold" Foreground="{StaticResource TealBrush}"/>
+                    </StackPanel>
+                </UniformGrid>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Save" Style="{StaticResource PrimaryButton}" Click="SaveDiscount_Click" VerticalAlignment="Bottom" MinWidth="80"/>
+                    <StackPanel DockPanel.Dock="Left" Margin="0,0,24,0">
+                        <TextBlock Text="Store Discount" Style="{StaticResource H3}"/>
+                        <TextBlock Text="Applied to MRP at checkout" Style="{StaticResource Caption}"/>
+                        <TextBlock Text="{Binding DiscountStatus}" Foreground="{StaticResource GreenBrush}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Left" Margin="0,0,16,0" Width="160">
+                        <TextBlock Text="DISCOUNT %" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding GlobalDiscountPercent, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Width="160">
+                        <TextBlock Text="PASSWORD" Style="{StaticResource FieldLabel}"/>
+                        <PasswordBox x:Name="DiscountPassword" Padding="8,8" FontSize="13" FontFamily="Segoe UI"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Two panel row: Expiry Alerts + Low Stock -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Expiry Alerts -->
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Expiry Alerts — Next 90 Days"
+                                   Style="{StaticResource H3}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding ExpiringBatches}"
+                                  Height="280"
+                                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding AlertLevel}" Value="Red"><Setter Property="Background" Value="#FFF3E0"/></DataTrigger>
+                                        <DataTrigger Binding="{Binding AlertLevel}" Value="Critical"><Setter Property="Background" Value="#FFEBEE"/></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="  " Width="6">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Width="4" Height="30" CornerRadius="2"
+                                                    Background="{Binding AlertLevel, Converter={StaticResource AlertColor}}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*"/>
+                                <DataGridTextColumn Header="Batch" Binding="{Binding BatchNumber}" Width="80"/>
+                                <DataGridTextColumn Header="Expiry" Binding="{Binding ExpiryDate, StringFormat=dd-MMM-yy}" Width="90"/>
+                                <DataGridTextColumn Header="Qty" Binding="{Binding QuantityInStock}" Width="50"/>
+                                <DataGridTextColumn Header="Days" Binding="{Binding DaysRemaining}" Width="55"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Low Stock Panel -->
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Low Stock Alert" Style="{StaticResource H3}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding LowStockProducts}"
+                                  Height="280"
+                                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*"/>
+                                <DataGridTextColumn Header="Current" Binding="{Binding CurrentStock}" Width="70"/>
+                                <DataGridTextColumn Header="Reorder At" Binding="{Binding ReorderLevel}" Width="85"/>
+                                <DataGridTextColumn Header="Deficit" Binding="{Binding Deficit}" Width="65"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

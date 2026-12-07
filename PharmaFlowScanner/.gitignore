@@ -1,0 +1,19 @@
+# Dependencies and generated output
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+
+# Android/Gradle build output and local configuration
+android/.gradle/
+android/.cxx/
+android/**/build/
+android/local.properties
+android/app/debug.keystore
+*.apk
+*.aab
+
+# Keep only the main project README
+**/*.md
+!/README.md

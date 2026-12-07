@@ -1,0 +1,188 @@
+<UserControl x:Class="PharmaFlow.Wpf.Views.Inventory.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:PharmaFlow.Wpf.Converters"
+             Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+        <conv:RupeeConverter x:Key="Rupee"/>
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="360"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Product list -->
+        <Border Grid.Column="0" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search bar -->
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Style="{StaticResource ModernTextBox}"
+                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Search by product name or GTIN"/>
+                    <Button Grid.Column="2" Content="Search"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SearchCommand}"/>
+                </Grid>
+
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding Products}"
+                          SelectedItem="{Binding SelectedProduct}"
+                          SelectionChanged="DataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Product Name" Binding="{Binding Product.Name}" Width="*"/>
+                        <DataGridTextColumn Header="Generic" Binding="{Binding Product.GenericName}" Width="140"/>
+                        <DataGridTextColumn Header="Total Stock" Binding="{Binding TotalStock}" Width="90"/>
+                        <DataGridTextColumn Header="Nearest Expiry" Binding="{Binding NearestExpiryStr}" Width="110"/>
+                        <DataGridTextColumn Header="Sale Price" Binding="{Binding Product.SalePrice, StringFormat=Rs.\{0:N0\}}" Width="90"/>
+                        <DataGridTemplateColumn Header="Status" Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="6,2" HorizontalAlignment="Center">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsLowStock}" Value="True">
+                                                        <Setter Property="Background" Value="#FFEBEE"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsLowStock}" Value="False">
+                                                        <Setter Property="Background" Value="#E8F5E9"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding StockStatus}" FontSize="11" FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsLowStock}" Value="True">
+                                                            <Setter Property="Foreground" Value="{StaticResource RedBrush}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsLowStock}" Value="False">
+                                                            <Setter Property="Foreground" Value="{StaticResource GreenBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Right: Batch drill-down + Write-Off panel -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <!-- Write-off form — visible when admin selects a batch -->
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Batch list -->
+            <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{Binding SelectedProduct.Product.Name}" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{Binding SelectedProduct.Product.GenericName}" Style="{StaticResource Caption}" Margin="0,4,0,0"/>
+                            <TextBlock Text="{Binding SelectedProduct.Product.Manufacturer}" Style="{StaticResource Caption}"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Batch Details" Style="{StaticResource H3}" Margin="0,0,0,8"/>
+                    <ItemsControl ItemsSource="{Binding SelectedProductBatches}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding BatchNumber}" FontWeight="SemiBold" FontSize="13"/>
+                                            <TextBlock Text="{Binding ExpiryDate, StringFormat='Exp: {0:dd MMM yyyy}'}" FontSize="11" Margin="0,2,0,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding QuantityInStock, StringFormat='{}{0} units'}" FontWeight="Bold" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Quarantine (inactive batches)" Style="{StaticResource H3}"
+                               Margin="0,16,0,8"/>
+                    <DataGrid ItemsSource="{Binding QuarantinedBatches}" MaxHeight="180"
+                              IsReadOnly="True" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Product" Binding="{Binding Product.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Batch #" Binding="{Binding BatchNumber}" Width="80"/>
+                            <DataGridTextColumn Header="Expiry" Binding="{Binding ExpiryDate, StringFormat=dd-MMM-yy}" Width="90"/>
+                            <DataGridTextColumn Header="Qty" Binding="{Binding QuantityInStock}" Width="50"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Batch Write-Off Panel (Admin only — Feedback #8) ── -->
+            <Border Grid.Row="1" Style="{StaticResource Card}"
+                    Visibility="{Binding ShowWriteOffPanel, Converter={StaticResource BoolVis}}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H3}" Margin="0,0,0,4">
+                        <Run Text="Write Off Batch: "/>
+                        <Run Text="{Binding SelectedBatchForWriteOff.BatchNumber}" Foreground="{StaticResource OrangeBrush}"/>
+                    </TextBlock>
+                    <TextBlock Text="{Binding SelectedBatchForWriteOff.QuantityInStock, StringFormat='This will zero {0} unit(s) of stock.'}"
+                               Style="{StaticResource Caption}" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="REASON (required)" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Style="{StaticResource ModernTextBox}"
+                             Text="{Binding WriteOffReason, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,12"
+                             ToolTip="e.g. Expired, Damaged, Recall"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Confirm Write-Off"
+                                Style="{StaticResource DangerButton}"
+                                Command="{Binding ConfirmWriteOffCommand}"
+                                Margin="0,0,10,0"/>
+                        <Button Content="Cancel"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding CancelWriteOffCommand}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding WriteOffStatusMessage}"
+                               Margin="0,10,0,0"
+                               FontWeight="SemiBold"
+                               Visibility="{Binding HasWriteOffStatus, Converter={StaticResource BoolVis}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsWriteOffError}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource RedBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsWriteOffError}" Value="False">
+                                        <Setter Property="Foreground" Value="{StaticResource GreenBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

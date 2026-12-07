@@ -1,0 +1,48 @@
+# .NET build and IDE output
+[Bb]in/
+[Oo]bj/
+.vs/
+TestResults/
+verify-build*/
+**/.resh-run/
+**/fresh-run*/
+*.user
+*.suo
+
+# JavaScript, Expo, and Android build output
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+**/.gradle/
+**/.cxx/
+**/local.properties
+*.apk
+*.aab
+*.keystore
+
+# Local data, credentials, and signing material
+PharmaFlow.Wpf/google_credentials.json
+opencode.json
+.env*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.p12
+*.pfx
+*.jks
+*.pem
+*.key
+
+# Generated analysis and local archives
+.agents/
+graphify-out/
+/*.zip
+
+# Keep only the main project README
+**/*.md
+!/README.md

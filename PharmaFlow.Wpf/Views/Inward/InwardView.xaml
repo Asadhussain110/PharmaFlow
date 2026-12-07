@@ -1,0 +1,146 @@
+<UserControl x:Class="PharmaFlow.Wpf.Views.Inward.InwardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:PharmaFlow.Wpf.Converters"
+             Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <Grid Margin="28" MaxWidth="720" HorizontalAlignment="Left">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Scan -->
+            <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Scan Medicine Box Barcode" Style="{StaticResource H3}" Margin="0,0,0,12"/>
+                    <TextBlock Text="SCAN INPUT" Style="{StaticResource FieldLabel}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ScanBox" Grid.Column="0" Style="{StaticResource ScanBox}"
+                                 Text="{Binding ScanInput, UpdateSourceTrigger=PropertyChanged}"
+                                 KeyDown="ScanBox_KeyDown"
+                                 ToolTip="Point USB scanner here and scan — or type GS1 barcode manually"/>
+                        <Button Grid.Column="2" Content="Process →"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding ProcessScanCommand}"
+                                CommandParameter="{Binding ScanInput}"/>
+                    </Grid>
+                    <TextBlock Text="{Binding StatusMessage}" Margin="0,8,0,0" FontSize="12">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsError}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource RedBrush}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsError}" Value="False">
+                                        <Setter Property="Foreground" Value="{StaticResource TealBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- FIFO Warning -->
+            <Border Grid.Row="1" Style="{StaticResource AlertBannerWarning}"
+                    Margin="0,0,0,16"
+                    Visibility="{Binding ShowFifoWarning, Converter={StaticResource BoolVis}}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding FifoWarningMessage}"
+                               TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <Button DockPanel.Dock="Right" Content="Dismiss"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding DismissFifoWarningCommand}"/>
+                </DockPanel>
+            </Border>
+
+            <!-- Inward Form -->
+            <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <Border Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Product" Style="{StaticResource H3}" Margin="0,0,0,12"/>
+                        <TextBlock Text="PRODUCT" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding ProductName}"/>
+                        <TextBlock Text="GENERIC NAME" Style="{StaticResource FieldLabel}" Margin="0,10,0,6"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.GenericName}"/>
+                        <TextBlock Text="MANUFACTURER" Style="{StaticResource FieldLabel}" Margin="0,10,0,6"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.Manufacturer}"/>
+                        <TextBlock Text="GTIN" Style="{StaticResource FieldLabel}" Margin="0,10,0,6"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.GTIN}"/>
+                        <TextBlock Text="GS1 DESCRIPTOR" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding RawGs1}"/>
+                        <TextBlock Text="STRENGTH" Style="{StaticResource FieldLabel}" Margin="0,10,0,6"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.Strength}"/>
+                        <TextBlock Text="DOSAGE FORM" Style="{StaticResource FieldLabel}" Margin="0,10,0,6"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.DosageForm}"/>
+                    </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Batch Details" Style="{StaticResource H3}" Margin="0,0,0,12"/>
+                        <TextBlock Text="BATCH NUMBER" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding BatchNumber}"/>
+                        <TextBlock Text="MANUFACTURE DATE" Style="{StaticResource FieldLabel}"/>
+                        <DatePicker SelectedDate="{Binding ManufactureDate}" IsEnabled="False"/>
+                        <TextBlock Text="EXPIRY DATE" Style="{StaticResource FieldLabel}" Margin="0,10,0,0"/>
+                        <DatePicker SelectedDate="{Binding ExpiryDate}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBlock Text="PURCHASE PRICE (Rs.)" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Text=" (auto-filled from MRP, adjust to actual cost)" Style="{StaticResource Caption}" Foreground="#666666" Margin="4,0,0,0"/>
+                        </StackPanel>
+                        <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding PurchasePrice, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="QUANTITY RECEIVED" Style="{StaticResource FieldLabel}" Margin="0,10,0,0"/>
+                        <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding QuantityReceived, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    </Border>
+                    <Border Margin="0,0,0,16">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentProduct.PackagingType}" Value="Strip">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CurrentProduct.PackagingType}" Value="StripBased">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <TextBlock Text="Packaging" Style="{StaticResource H3}" Margin="0,0,0,12"/>
+                        <TextBlock Text="TABLETS / CAPSULES PER STRIP" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.UnitsPerStrip}"/>
+                        <TextBlock Text="STRIPS PER BOX" Style="{StaticResource FieldLabel}" Margin="0,10,0,6"/>
+                        <TextBox Style="{StaticResource ScannedTextBox}" Text="{Binding CurrentProduct.StripsPerBox}"/>
+                        <TextBlock Text="NOTES (optional)" Style="{StaticResource FieldLabel}"/>
+                        <TextBox Style="{StaticResource ModernTextBox}" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    </Border>
+                    <Button Content="Save Inward" Height="44" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch" MaxWidth="720" Command="{Binding ConfirmInwardCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Success Banner -->
+            <Border Grid.Row="3" Style="{StaticResource AlertBannerSuccess}"
+                    Visibility="{Binding ShowSuccess, Converter={StaticResource BoolVis}}">
+                <TextBlock Text="{Binding SuccessMessage}" Foreground="#2E7D32" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

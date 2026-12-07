@@ -1,0 +1,221 @@
+<Window x:Class="PharmaFlow.Wpf.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:PharmaFlow.Wpf.Views"
+        xmlns:vm="clr-namespace:PharmaFlow.Wpf.ViewModels"
+        xmlns:dash="clr-namespace:PharmaFlow.Wpf.Views.Dashboard"
+        xmlns:sale="clr-namespace:PharmaFlow.Wpf.Views.Sale"
+        xmlns:inward="clr-namespace:PharmaFlow.Wpf.Views.Inward"
+        xmlns:inv="clr-namespace:PharmaFlow.Wpf.Views.Inventory"
+        xmlns:rep="clr-namespace:PharmaFlow.Wpf.Views.Reports"
+        xmlns:reorder="clr-namespace:PharmaFlow.Wpf.Views.Reorder"
+        xmlns:udhaar="clr-namespace:PharmaFlow.Wpf.Views.Udhaar"
+        xmlns:settings="clr-namespace:PharmaFlow.Wpf.Views.Settings"
+        xmlns:purchaseOrder="clr-namespace:PharmaFlow.Wpf.Views.PurchaseOrder"
+        Title="PharmaFlow"
+        Width="1280" Height="780"
+        MinWidth="1024" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+
+        <!-- DataTemplate routing: ViewModel type → View -->
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <dash:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SaleViewModel}">
+            <sale:SaleView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InwardViewModel}">
+            <inward:InwardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+            <inv:InventoryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <rep:ReportsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReorderViewModel}">
+            <reorder:ReorderView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UdhaarViewModel}">
+            <udhaar:UdhaarView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <settings:SettingsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PurchaseOrderViewModel}">
+            <purchaseOrder:PurchaseOrderView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border ClipToBounds="True">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="CornerRadius" Value="12"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                        <Setter Property="CornerRadius" Value="0"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.18" Color="#000000"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="32"/>
+            </Grid.RowDefinitions>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 SIDEBAR
+            ═══════════════════════════════════════════════════════ -->
+            <Border Grid.Column="0" Grid.RowSpan="2"
+                    Background="{StaticResource NavyGradient}"
+                    CornerRadius="12,0,0,12">
+
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Background="Transparent" Height="36">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Style="{StaticResource WinControlBtn}" Content="—" Click="Minimize_Click"/>
+                            <Button x:Name="MaxRestoreBtn" Style="{StaticResource WinControlBtn}" Content="□" Click="MaxRestore_Click"/>
+                            <Button Style="{StaticResource WinCloseBtn}" Content="✕" Click="Close_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- Logo area (drag handle) -->
+                    <Border DockPanel.Dock="Top"
+                            MouseLeftButtonDown="TitleBar_MouseDown"
+                            Background="Transparent"
+                            Padding="20,24,20,20">
+                        <StackPanel>
+                            <TextBlock Text="PharmaFlow"
+                                       Foreground="White"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       FontFamily="Segoe UI"/>
+                            <TextBlock Text="Pharmacy Management"
+                                       Foreground="#7A9AB8"
+                                       FontSize="11"
+                                       Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Divider -->
+                    <Separator DockPanel.Dock="Top"
+                               Background="#2A3E55"
+                               Margin="16,0,16,8"/>
+
+                    <!-- Nav buttons -->
+                    <StackPanel DockPanel.Dock="Top" Margin="0,4,0,0">
+                        <Button Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToDashboardCommand}" Tag="Dashboard" Content="Dashboard  [F1]"/>
+                        <Button Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToNewSaleCommand}" Tag="New Sale" Content="New Sale  [F2]"/>
+                        <Button Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToReceiveStockCommand}" Tag="Receive Stock" Content="Receive Stock  [F3]"/>
+                        <Button Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToInventoryCommand}" Tag="Inventory" Content="Inventory"/>
+                        <Button Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToPurchaseOrdersCommand}" Tag="Purchase Orders" Content="Purchase Orders"/>
+
+                        <!-- Divider -->
+                        <Separator Background="#2A3E55" Margin="16,8"/>
+
+                        <Button Style="{StaticResource NavButton}"
+                                Command="{Binding NavigateToReorderCommand}" Tag="Reorder" Content="Reorder"/>
+                        <Button Style="{StaticResource NavButton}"
+                                Command="{Binding NavigateToUdhaarCommand}" Tag="Udhaar" Content="Udhaar Ledger"/>
+
+                        <!-- Admin only -->
+                        <Button Style="{StaticResource NavButton}"
+                                Command="{Binding NavigateToReportsCommand}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolVis}}"
+                                Tag="Reports" Content="Reports"/>
+                        <Button Style="{StaticResource NavButton}"
+                                Command="{Binding NavigateToSettingsCommand}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolVis}}"
+                                Tag="Settings" Content="Settings"/>
+                    </StackPanel>
+
+                    <!-- Bottom: scanner status and version -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="16,8,16,16">
+                        <Separator Background="#2A3E55" Margin="0,0,0,10"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center">
+                                <Ellipse.Fill><SolidColorBrush Color="{Binding ScannerStatusColor}"/></Ellipse.Fill>
+                            </Ellipse>
+                            <TextBlock Text="{Binding ScannerStatus}" Foreground="#7A9AB8" FontSize="11"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding AppVersion}"
+                                   Foreground="#445566"
+                                   FontSize="10"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 MAIN CONTENT AREA
+            ═══════════════════════════════════════════════════════ -->
+            <Grid Grid.Column="1" Grid.Row="0" Background="{StaticResource OffWhiteBrush}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Top bar -->
+                <Border Grid.Row="0"
+                        Background="White"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <DockPanel Margin="24,0" VerticalAlignment="Center">
+                        <!-- View title on left -->
+                        <TextBlock DockPanel.Dock="Left"
+                                   Text="{Binding CurrentViewName}"
+                                   Style="{StaticResource H2}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock DockPanel.Dock="Right"
+                                   Text="{Binding CurrentDateTime, StringFormat='{}{0:dd MMM yyyy  HH:mm}'}"
+                                   Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                        <TextBlock DockPanel.Dock="Right"
+                                   Text="{Binding CurrentUser.Username, StringFormat='{}Logged in: {0}'}"
+                                   Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Content (DataTemplate auto-resolves based on ViewModel type) -->
+                <ContentPresenter Grid.Row="1"
+                                  Content="{Binding CurrentView}"
+                                  Margin="0"/>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 STATUS BAR
+            ═══════════════════════════════════════════════════════ -->
+            <Border Grid.Column="1" Grid.Row="1"
+                    Background="#F8FAFC"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0"
+                    CornerRadius="0,0,12,0">
+                <DockPanel Margin="20,0">
+                    <TextBlock Text="{Binding CurrentUser.Username, StringFormat='{}Logged in: {0}'}"
+                               DockPanel.Dock="Right" FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

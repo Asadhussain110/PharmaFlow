@@ -1,0 +1,101 @@
+<UserControl x:Class="PharmaFlow.Wpf.Views.Reorder.ReorderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:PharmaFlow.Wpf.Converters"
+             Loaded="UserControl_Loaded">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolVis"/>
+        <conv:UrgencyToBrushConverter x:Key="UrgencyBrush"/>
+    </UserControl.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Reorder Intelligence" Style="{StaticResource H2}" DockPanel.Dock="Left"/>
+            <Button Content="Refresh" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding LoadCommand}" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <Button Content="Print List" Style="{StaticResource SecondaryButton}"
+                    Command="{Binding PrintReorderListCommand}" DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <!-- Status / AI badge -->
+        <Border Grid.Row="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,16">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1E2D40" Offset="0"/>
+                    <GradientStop Color="#2C4260" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left"
+                           Text="{Binding StatusMessage}" Foreground="White" FontWeight="SemiBold"/>
+                <Border DockPanel.Dock="Right" Background="{StaticResource TealBrush}"
+                        CornerRadius="4" Padding="8,3"
+                        Visibility="{Binding HasAiInsights, Converter={StaticResource BoolVis}}">
+                    <TextBlock Text="AI Insights Active" Foreground="White" FontSize="11" FontWeight="Bold"/>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- Reorder table -->
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <DataGrid ItemsSource="{Binding Suggestions}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="{Binding UrgencyLevel, Converter={StaticResource UrgencyBrush}}"/>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*"/>
+                    <DataGridTextColumn Header="Current Stock" Binding="{Binding CurrentStock}" Width="105"/>
+                    <DataGridTextColumn Header="Days Left" Binding="{Binding DaysRemaining, StringFormat={}{0:N1}}" Width="80"/>
+                    <DataGridTextColumn Header="Projected Need" Binding="{Binding ProjectedNeed}" Width="115"/>
+                    <DataGridTextColumn Header="Order Qty" Binding="{Binding SuggestedOrderQty}" Width="90"/>
+                    <DataGridTextColumn Header="Urgency" Binding="{Binding UrgencyLevel}" Width="80"/>
+                    <DataGridTemplateColumn Header="AI Insight" Width="300">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding AiInsight}"
+                                           TextWrapping="Wrap"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           FontStyle="Italic"
+                                           Margin="4,4"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Action" Width="130">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button FontSize="11" Padding="6,4"
+                                        IsEnabled="{Binding IsOrdered, Converter={StaticResource InverseBoolConverter}, FallbackValue=True}"
+                                        Command="{Binding DataContext.MarkAsOrderedCommand,
+                                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                                            <Setter Property="Content" Value="Mark Ordered"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsOrdered}" Value="True">
+                                                    <Setter Property="Content" Value="Ordered"/>
+                                                    <Setter Property="Background" Value="{StaticResource GreenBrush}"/>
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

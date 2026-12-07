@@ -1,0 +1,488 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="clr-namespace:PharmaFlow.Wpf.Converters">
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         VALUE CONVERTERS — registered here so every View gets them via
+         StaticResource without needing per-file declarations
+    ══════════════════════════════════════════════════════════════════ -->
+    <conv:InverseBoolConverter             x:Key="InverseBoolConverter"/>
+    <conv:InverseBoolToVisibilityConverter x:Key="InvBoolVis"/>
+    <conv:AlertLevelToBrushConverter       x:Key="AlertLevelToBrush"/>
+    <conv:RupeeConverter                   x:Key="RupeeConverter"/>
+    <conv:StringToVisibilityConverter      x:Key="StringToVisibility"/>
+    <conv:DateFormatConverter              x:Key="DateFormatConverter"/>
+    <conv:UrgencyToBrushConverter          x:Key="UrgencyToBrush"/>
+    <conv:GuidShortConverter               x:Key="GuidShortConverter"/>
+
+    <!-- ── Color Brushes ───────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="NavyBrush"       Color="#1E2D40"/>
+    <SolidColorBrush x:Key="NavyDarkBrush"   Color="#152030"/>
+    <SolidColorBrush x:Key="TealBrush"       Color="#00BFA5"/>
+    <SolidColorBrush x:Key="TealLightBrush"  Color="#4DD0C4"/>
+    <SolidColorBrush x:Key="TealDarkBrush"   Color="#009688"/>
+    <SolidColorBrush x:Key="WhiteBrush"      Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="OffWhiteBrush"   Color="#F5F7FA"/>
+    <SolidColorBrush x:Key="BorderBrush"     Color="#E0E6ED"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush"   Color="#0D1B2A"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#475569"/>
+    <SolidColorBrush x:Key="RedBrush"        Color="#E53935"/>
+    <SolidColorBrush x:Key="OrangeBrush"     Color="#FB8C00"/>
+    <SolidColorBrush x:Key="YellowBrush"     Color="#FDD835"/>
+    <SolidColorBrush x:Key="GreenBrush"      Color="#43A047"/>
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#E0E8F0"/>
+    <SolidColorBrush x:Key="InputBgBrush"    Color="#F8FAFC"/>
+    <SolidColorBrush x:Key="CardShadowBrush" Color="#1A000000"/>
+
+    <!-- Gradients -->
+    <LinearGradientBrush x:Key="TealGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00BFA5" Offset="0"/>
+        <GradientStop Color="#009688" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="NavyGradient" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1E2D40" Offset="0"/>
+        <GradientStop Color="#152030" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KpiNavyGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1E2D40" Offset="0"/>
+        <GradientStop Color="#2C4260" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KpiTealGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#00897B" Offset="0"/>
+        <GradientStop Color="#00BFA5" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KpiOrangeGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E65100" Offset="0"/>
+        <GradientStop Color="#FB8C00" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KpiRedGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#B71C1C" Offset="0"/>
+        <GradientStop Color="#E53935" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ── Typography ──────────────────────────────────────────────── -->
+    <Style x:Key="H1" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="H2" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="H3" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="Caption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+
+    <!-- Global font defaults -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style TargetType="TextBox">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style TargetType="DataGrid">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="RowBackground" Value="White"/>
+        <Setter Property="AlternatingRowBackground" Value="{StaticResource OffWhiteBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="RowHeight" Value="36"/>
+        <Setter Property="ColumnHeaderHeight" Value="38"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource NavyBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="BorderBrush" Value="{StaticResource NavyDarkBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+    </Style>
+
+    <!-- ── Card Style ──────────────────────────────────────────────── -->
+    <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="20"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.08" Color="#000000"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── KPI Card ─────────────────────────────────────────────────── -->
+    <Style x:Key="KpiCard" TargetType="Border">
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="22,18"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.12" Color="#000000"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Primary Button ──────────────────────────────────────────── -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource TealGradient}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="18,9"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.25" Color="#00BFA5"/>
+                        </Border.Effect>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource TealDarkBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Opacity" Value="0.85"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Danger Button ───────────────────────────────────────────── -->
+    <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="Background" Value="{StaticResource RedBrush}"/>
+    </Style>
+
+    <!-- ── Secondary/Ghost Button ──────────────────────────────────── -->
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TealBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="6"
+                            BorderBrush="{StaticResource TealBrush}"
+                            BorderThickness="1.5"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#E8F7F5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Sidebar Nav Button ──────────────────────────────────────── -->
+    <Style x:Key="NavButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource SidebarTextBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="500"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Padding" Value="16,12"/>
+        <Setter Property="MinHeight" Value="44"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bg" Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Margin="10,3"
+                            Padding="{TemplateBinding Padding}">
+                        <DockPanel>
+                            <Rectangle x:Name="activeAccent" DockPanel.Dock="Left" Width="3"
+                                       Fill="Transparent" Margin="-16,0,12,0"/>
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bg" Property="Background" Value="#2A4556"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource TealDarkBrush}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Dashboard"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Dashboard"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="New Sale"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="New Sale"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Receive Stock"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Receive Stock"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Inventory"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Inventory"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Purchase Orders"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Purchase Orders"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Reorder"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Reorder"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Udhaar Ledger"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Udhaar Ledger"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Reports"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Reports"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Settings"/>
+                                <Condition Binding="{Binding DataContext.CurrentViewName, RelativeSource={RelativeSource AncestorType=Window}}" Value="Settings"/>
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="activeAccent" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="activeAccent" Property="Fill" Value="{StaticResource TealBrush}"/>
+                            <Setter TargetName="bg" Property="Background" Value="#1A3A4A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Modern TextBox ──────────────────────────────────────────── -->
+    <Style x:Key="ModernTextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="Background" Value="{StaticResource InputBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource TealBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ── Scan TextBox (larger, highlighted border) ─────────────── -->
+    <Style x:Key="ScanBox" TargetType="TextBox" BasedOn="{StaticResource ModernTextBox}">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Padding" Value="12,12"/>
+        <Setter Property="BorderBrush" Value="{StaticResource TealBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <Style x:Key="WinControlBtn" TargetType="Button">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#CAD8E0"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bg" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bg" Property="Background" Value="#2A3E55"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="WinCloseBtn" TargetType="Button" BasedOn="{StaticResource WinControlBtn}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bg" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bg" Property="Background" Value="#E53935"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="NavButtonActive" TargetType="Button" BasedOn="{StaticResource NavButton}">
+        <Setter Property="Background" Value="#1A3A4A"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="ScannedTextBox" TargetType="TextBox" BasedOn="{StaticResource ModernTextBox}">
+        <Setter Property="Background" Value="#F0F4F8"/>
+        <Setter Property="Foreground" Value="#475569"/>
+        <Setter Property="BorderBrush" Value="#CBD5E1"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+    </Style>
+
+    <Style x:Key="SectionHeader" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="#3A4A5E"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <!-- ── Status / Alert Banners ──────────────────────────────────── -->
+    <Style x:Key="AlertBannerSuccess" TargetType="Border">
+        <Setter Property="Background" Value="#E8F5E9"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GreenBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,3"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+    <Style x:Key="AlertBannerError" TargetType="Border">
+        <Setter Property="Background" Value="#FFEBEE"/>
+        <Setter Property="BorderBrush" Value="{StaticResource RedBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,3"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+    <Style x:Key="AlertBannerWarning" TargetType="Border">
+        <Setter Property="Background" Value="#FFF8E1"/>
+        <Setter Property="BorderBrush" Value="{StaticResource OrangeBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,3"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+
+    <!-- ── Label style ─────────────────────────────────────────────── -->
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="#3A4A5E"/>
+        <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+
+</ResourceDictionary>
